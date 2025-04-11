@@ -42,6 +42,10 @@
 
 > [!NOTE]
 > Un commit en Git es una instantánea de los cambios realizados en el proyecto en un momento específico. Representa un punto en el historial del repositorio al que puedes regresar si es necesario. Cada commit incluye un mensaje descriptivo que ayuda a entender los cambios realizados y un identificador único (hash) que lo distingue de otros commits.
+>
+> Documentación:
+>
+> [Sugerencias para un buen commit](https://www.conventionalcommits.org/es/v1.0.0/)
 
 ### Historial
 
@@ -143,7 +147,7 @@ GitFlow define las siguientes ramas:
 
 #### Crear una nueva funcionalidad (feature)
 
-```bash
+```sh
 git checkout develop
 git checkout -b feature/login-feature
 # trabajar en el código...
@@ -156,7 +160,7 @@ git branch -d feature/login-feature
 
 #### Crear otra funcionalidad (feature)
 
-```bash
+```sh
 git checkout develop
 git checkout -b release/v1.0
 # pruebas y ajustes...
@@ -169,7 +173,7 @@ git branch -d release/v1.0
 
 #### Corregir errores en producción (hotfix):
 
-```bash
+```sh
 git checkout main
 git checkout -b hotfix/fix-login-bug
 # corregir el bug...
@@ -182,16 +186,19 @@ git merge hotfix/fix-login-bug
 git branch -d hotfix/fix-login-bug
 ```
 
-✅ Ventajas de GitFlow
-Mejora la organización del trabajo en equipo.
-
-Facilita la entrega continua con ramas bien definidas.
-
-Disminuye errores en fusiones complejas.
-
-Ideal para proyectos con múltiples versiones o entornos.
-
-Permite corregir errores en producción sin afectar el desarrollo activo.
+> [!NOTE]
+>
+> **Ventajas de GitFlow**
+>
+> Mejora la organización del trabajo en equipo.
+>
+> Facilita la entrega continua con ramas bien definidas.
+>
+> Disminuye errores en fusiones complejas.
+>
+> Ideal para proyectos con múltiples versiones o entornos.
+>
+> Permite corregir errores en producción sin afectar el desarrollo activo.
 
 ### ¿Existe una rama `staging` en GitFlow?
 
