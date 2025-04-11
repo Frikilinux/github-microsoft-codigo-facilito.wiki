@@ -2,16 +2,12 @@
 
 ## Comandos básicos de Git y su descripción
 
-### 📄 Qué es un commit
-
-Un commit en Git es una instantánea de los cambios realizados en el proyecto en un momento específico. Representa un punto en el historial del repositorio al que puedes regresar si es necesario. Cada commit incluye un mensaje descriptivo que ayuda a entender los cambios realizados y un identificador único (hash) que lo distingue de otros commits.
-
-### 🚀 Inicialización
+### Inicialización
 
 - `git init`  
   Inicializa un nuevo repositorio Git en el directorio actual.
 
-### 📄 Estado y seguimiento
+### Estado y seguimiento
 
 - `git status`  
   Muestra el estado del repositorio: archivos modificados, en staging o sin seguimiento.
@@ -22,7 +18,7 @@ Un commit en Git es una instantánea de los cambios realizados en el proyecto en
 - `git diff --staged`  
   Muestra los cambios que ya están en staging pero aún no han sido commiteados.
 
-### ➕ Añadir archivos
+### Añadir archivos
 
 - `git add <archivo>`  
   Añade un archivo específico al área de staging.
@@ -33,18 +29,21 @@ Un commit en Git es una instantánea de los cambios realizados en el proyecto en
 - `git add -A` / `git add --all`  
   Añade todos los archivos modificados, nuevos o eliminados al área de staging.
 
-### ✅ Commits
+### Commits
 
 - `git commit -m "mensaje"`  
   Crea un commit con los cambios en staging y un mensaje descriptivo.
 
 - `git commit --amend`  
-  Modifica el último commit: puedes cambiar su mensaje o añadir nuevos cambios que olvidaste incluir. ⚠️ Úsalo solo si aún no has hecho `push`.
+  Modifica el último commit: puedes cambiar su mensaje o añadir nuevos cambios que olvidaste incluir. **Nota:** Úsalo solo si aún no has hecho `push`.
 
 - `git show [hash]`  
-  Muestra detalles de un commit específico (por defecto, el último).
+   Muestra detalles de un commit específico (por defecto, el último).
 
-### 🕓 Historial
+> [!NOTE]
+> Un commit en Git es una instantánea de los cambios realizados en el proyecto en un momento específico. Representa un punto en el historial del repositorio al que puedes regresar si es necesario. Cada commit incluye un mensaje descriptivo que ayuda a entender los cambios realizados y un identificador único (hash) que lo distingue de otros commits.
+
+### Historial
 
 - `git log`  
   Muestra el historial completo de commits.
@@ -52,9 +51,10 @@ Un commit en Git es una instantánea de los cambios realizados en el proyecto en
 - `git log --oneline`  
   Muestra el historial en formato compacto (una línea por commit).
 
-- `git log --oneline --graph`
+- `git log --oneline --graph`  
+  Muestra el historial en formato gráfico.
 
-### 🌱 Ramas
+### Ramas
 
 - `git branch`  
   Lista todas las ramas y muestra en cuál estás.
@@ -68,7 +68,7 @@ Un commit en Git es una instantánea de los cambios realizados en el proyecto en
 - `git merge <rama>`  
   Fusiona la rama indicada con la rama actual.
 
-### 🌀 Control remoto
+### Control remoto
 
 - `git clone <url>`  
   Clona un repositorio remoto.
@@ -82,15 +82,15 @@ Un commit en Git es una instantánea de los cambios realizados en el proyecto en
 - `git pull`  
   Trae y fusiona los últimos cambios del repositorio remoto.
 
-### 🧼 Reset y limpieza
+### Reset y limpieza
 
 - `git reset <archivo>`  
   Quita el archivo del staging (sin perder los cambios locales).
 
 - `git reset --hard`  
-  Restaura el working directory al último commit (⚠️ pierde cambios no guardados).
+  Restaura el working directory al último commit. **Nota:** Pierde cambios no guardados.
 
-### 💾 Stash (guardar cambios temporalmente)
+### Stash (guardar cambios temporalmente)
 
 - `git stash`  
   Guarda temporalmente los cambios que no están listos para hacer commit, dejándote con un working directory limpio.
@@ -110,15 +110,15 @@ Un commit en Git es una instantánea de los cambios realizados en el proyecto en
 - `git stash clear`  
   Borra todas las entradas del stash.
 
-## 🚀 GitFlow: ¿Qué es y cómo funciona?
+---
 
-### 🧠 ¿Qué es GitFlow?
+## GitFlow: ¿Qué es y cómo funciona?
+
+### ¿Qué es GitFlow?
 
 GitFlow es un modelo de ramificación para proyectos en Git, propuesto por **Vincent Driessen**, que organiza el desarrollo en varias ramas con roles específicos. Está pensado para facilitar la colaboración y el control de versiones en equipos de desarrollo.
 
----
-
-### ⚙️ ¿Cómo funciona GitFlow?
+### ¿Cómo funciona GitFlow?
 
 GitFlow define las siguientes ramas:
 
@@ -139,7 +139,7 @@ GitFlow define las siguientes ramas:
 
 ---
 
-### 🧪 Ejemplos prácticos
+### Ejemplos prácticos
 
 #### Crear una nueva funcionalidad (feature)
 
@@ -193,7 +193,7 @@ Ideal para proyectos con múltiples versiones o entornos.
 
 Permite corregir errores en producción sin afectar el desarrollo activo.
 
-### 🧐 ¿Existe una rama `staging` en GitFlow?
+### ¿Existe una rama `staging` en GitFlow?
 
 En el modelo **GitFlow clásico**, las ramas principales son:
 
@@ -205,7 +205,7 @@ En el modelo **GitFlow clásico**, las ramas principales son:
 
 ---
 
-#### 🔸 ¿Y qué pasa con la rama `staging`?
+#### ¿Y qué pasa con la rama `staging`?
 
 Aunque **`staging` no forma parte del GitFlow original**, muchos equipos la incluyen como una rama **intermedia entre `develop` y `main`** para gestionar entornos de **pre-producción**. Sus usos comunes son:
 
@@ -215,7 +215,7 @@ Aunque **`staging` no forma parte del GitFlow original**, muchos equipos la incl
 
 ---
 
-#### ✅ Tabla resumen
+#### Tabla resumen
 
 | Rama      | ¿En GitFlow oficial? | Propósito                                                                |
 | --------- | -------------------- | ------------------------------------------------------------------------ |
